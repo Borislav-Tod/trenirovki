@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Тренировки</title>
+  <meta name="theme-color" content="#14213d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Тренировки">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <h1><span aria-hidden="true">🏐</span> Тренировки</h1>
+    <button id="googleBadge" class="badge" type="button"></button>
+  </header>
+
+  <main>
+    <!-- New schedule -->
+    <section id="view-new" class="view active" aria-label="Нов график">
+      <label class="field">
+        <span>Съобщение от Viber</span>
+        <textarea id="msg" rows="9" placeholder="Поставете тук съобщението от треньора…"></textarea>
+      </label>
+      <div class="row">
+        <button id="btnPaste" class="ghost" type="button">Постави</button>
+        <button id="btnClear" class="ghost" type="button">Изчисти</button>
+      </div>
+
+      <div class="field">
+        <span>От кой треньор е?</span>
+        <div class="segmented" id="author">
+          <button type="button" data-author="Алекс">Алекс</button>
+          <button type="button" data-author="Кристиян">Кристиян</button>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Кога е изпратено</span>
+        <input id="msgDate" type="date">
+      </label>
+
+      <button id="btnParse" class="primary" type="button">Разчети графика</button>
+      <div id="newResult"></div>
+    </section>
+
+    <!-- Chat -->
+    <section id="view-chat" class="view" aria-label="Чат">
+      <div class="chat-head">
+        <span class="muted">Питайте за тренировките или поискайте промяна.</span>
+        <button id="btnNewChat" class="ghost small" type="button">Нов разговор</button>
+      </div>
+      <div id="chatLog" class="chat-log"></div>
+      <form id="chatForm" class="chat-form">
+        <textarea id="chatInput" rows="1" placeholder="Напишете съобщение…"></textarea>
+        <button class="primary" type="submit" aria-label="Изпрати">➤</button>
+      </form>
+    </section>
+
+    <!-- History -->
+    <section id="view-history" class="view" aria-label="История">
+      <div id="historyList"></div>
+    </section>
+
+    <!-- Settings -->
+    <section id="view-settings" class="view" aria-label="Настройки">
+      <h2>Google Calendar</h2>
+      <p id="googleStatus" class="muted"></p>
+      <label class="field">
+        <span>Google OAuth Client ID</span>
+        <input id="setClientId" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="….apps.googleusercontent.com">
+      </label>
+      <p class="muted small">Адрес за пренасочване (Redirect URI), който се въвежда в Google Cloud:<br><code id="redirectUri"></code></p>
+      <div class="row">
+        <button id="btnGoogle" class="primary" type="button">Свържи Google</button>
+        <button id="btnGoogleOff" class="ghost" type="button">Изключи</button>
+      </div>
+
+      <h2>Claude (чат и сложни съобщения)</h2>
+      <label class="field">
+        <span>Claude API ключ</span>
+        <input id="setApiKey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="sk-ant-…">
+      </label>
+      <p class="muted small">Ключът се пази само на този телефон.</p>
+      <label class="field">
+        <span>Модел</span>
+        <select id="setModel"></select>
+      </label>
+
+      <h2>Лични данни</h2>
+      <label class="field">
+        <span>Името ви във Viber (както е след @)</span>
+        <input id="setName" type="text" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Адрес на залата</span>
+        <input id="setAddress" type="text" autocomplete="off">
+      </label>
+      <button id="btnSave" class="primary" type="button">Запази</button>
+
+      <h2>Резервно копие</h2>
+      <p class="muted small">Историята се пази на телефона. Изтеглете копие от време на време.</p>
+      <div class="row">
+        <button id="btnExport" class="ghost" type="button">Изтегли историята</button>
+        <label class="ghost button-like">Възстанови<input id="fileImport" type="file" accept="application/json" hidden></label>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Раздели">
+    <button type="button" data-view="new" class="active"><span aria-hidden="true">📋</span>График</button>
+    <button type="button" data-view="chat"><span aria-hidden="true">💬</span>Чат</button>
+    <button type="button" data-view="history"><span aria-hidden="true">🕘</span>История</button>
+    <button type="button" data-view="settings"><span aria-hidden="true">⚙️</span>Настройки</button>
+  </nav>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/dates.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/planner.js"></script>
+  <script src="js/google.js"></script>
+  <script src="js/claude.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
